@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Form Mitra Warung - Rimbo Ulu</title>
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+      --green: #16a34a;
+      --blue: #0284c7;
+      --red: #dc2626;
+      --border: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 0 0 32px 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+      color: #ffffff;
+      padding: 18px 16px 20px 16px;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .hero-sub {
+      font-size: 12px;
+      opacity: 0.95;
+      margin-top: 4px;
+    }
+
+    .wrap {
+      padding: 12px 14px 0 14px;
+    }
+
+    .box {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .box-title {
+      margin: 0 0 4px 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #374151;
+      margin-top: 10px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      margin: 5px 0 8px 0;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 14px;
+      background: #ffffff;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #ffffff;
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+    }
+
+    .btn-wa {
+      background: #15803d;
+      color: #ffffff;
+      width: 100%;
+      padding: 13px;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: #ffffff;
+      padding: 7px 11px;
+      font-size: 12px;
+    }
+
+    .btn-red {
+      background: #fee2e2;
+      color: var(--red);
+      padding: 7px 11px;
+      font-size: 12px;
+    }
+
+    .btn-gray {
+      background: #e5e7eb;
+      color: #1f2937;
+      padding: 7px 11px;
+      font-size: 12px;
+    }
+
+    .produk-card {
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-top: 10px;
+      background: #fafafa;
+    }
+
+    .produk-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+      background: #e5e7eb;
+      color: #374151;
+    }
+
+    .harga {
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 14px;
+      margin-top: 4px;
+      display: inline-block;
+    }
+
+    .edit-box {
+      display: none;
+      margin-top: 10px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      padding: 10px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <h1 class="hero-title">Form Mitra Warung</h1>
+    <div class="hero-sub">Isi nama warung, lokasi area, lalu tambah atau edit menu Anda</div>
+  </div>
+
+  <div class="wrap">
+    <!-- DATA WARUNG -->
+    <div class="box">
+      <h2 class="box-title">1. Profil &amp; Lokasi Warung</h2>
+      <div class="hint">Bisa langsung diketik atau diubah kapan saja.</div>
+
+      <label for="nama-warung">Nama Warung</label>
+      <input id="nama-warung" type="text" placeholder="Contoh: Warung Berkah" oninput="simpanProfilWarung()" />
+
+      <label for="lokasi-warung">Lokasi Area Warung</label>
+      <select id="lokasi-warung" onchange="simpanProfilWarung()">
+        <option value="">-- Pilih lokasi warung --</option>
+        <option value="Unit 2">Unit 2</option>
+        <option value="Unit 8">Unit 8</option>
+        <option value="Unit 9">Unit 9</option>
+        <option value="Unit 10">Unit 10</option>
+        <option value="Unit 11">Unit 11</option>
+        <option value="Unit 12">Unit 12</option>
+        <option value="Metro">Metro</option>
+        <option value="Surabaya">Surabaya</option>
+        <option value="Pematang">Pematang</option>
+      </select>
+    </div>
+
+    <!-- TAMBAH PRODUK -->
+    <div class="box">
+      <h2 class="box-title">2. Tambah Produk</h2>
+      <div class="hint">Masukkan menu makanan, minuman, atau roti yang dijual.</div>
+
+      <label for="input-nama">Nama Produk</label>
+      <input id="input-nama" type="text" placeholder="Contoh: Nasi Goreng Kampung" />
+
+      <label for="input-harga">Harga (Rp)</label>
+      <input id="input-harga" type="number" min="0" step="500" placeholder="Contoh: 18000" />
+
+      <label for="input-jenis">Kategori</label>
+      <select id="input-jenis">
+        <option value="makanan">Makanan</option>
+        <option value="minuman">Minuman</option>
+        <option value="roti">Roti</option>
+      </select>
+
+      <label for="input-foto">Link Foto Produk (Opsional)</label>
+      <input id="input-foto" type="text" placeholder="Boleh dikosongkan" />
+
+      <button type="button" class="btn-green" onclick="tambahProduk()">+ Tambah ke Daftar Produk</button>
+    </div>
+
+    <!-- DAFTAR PRODUK -->
+    <div class="box">
+      <h2 class="box-title">3. Daftar Produk Anda</h2>
+      <div class="hint">Ketuk <b>Edit</b> untuk mengubah nama atau harga produk (<span id="jumlah-produk">0 produk</span>).</div>
+      <div id="daftar-produk"></div>
+
+      <button type="button" class="btn-wa" onclick="kirimDataKeAdmin()">Kirim Data Warung &amp; Produk ke Admin (WA)</button>
+    </div>
+  </div>
+
+  <script>
+    const WA_ADMIN = "6281363057072";
+    const KEY_MITRA_SIMPEL = "form_mitra_rimbo_ulu_v1";
+
+    function muatData() {
+      const awal = { namaWarung: "", lokasiArea: "", produk: [] };
+      try {
+        const raw = localStorage.getItem(KEY_MITRA_SIMPEL);
+        if (!raw) return awal;
+        const parsed = JSON.parse(raw);
+        return {
+          namaWarung: parsed.namaWarung || "",
+          lokasiArea: parsed.lokasiArea || "",
+          produk: Array.isArray(parsed.produk) ? parsed.produk : []
+        };
+      } catch (e) {
+        return awal;
+      }
+    }
+
+    let dataMitra = muatData();
+    let editId = null;
+
+    function simpanKeHP() {
+      localStorage.setItem(KEY_MITRA_SIMPEL, JSON.stringify(dataMitra));
+    }
+
+    function formatRp(n) {
+      return "Rp" + Number(n || 0).toLocaleString("id-ID");
+    }
+
+    function simpanProfilWarung() {
+      dataMitra.namaWarung = document.getElementById("nama-warung").value;
+      dataMitra.lokasiArea = document.getElementById("lokasi-warung").value;
+      simpanKeHP();
+    }
+
+    function tambahProduk() {
+      const nama = document.getElementById("input-nama").value.trim();
+      const harga = Number(document.getElementById("input-harga").value);
+      const jenis = document.getElementById("input-jenis").value;
+      const foto = document.getElementById("input-foto").value.trim();
+
+      if (!nama || !harga || harga <= 0) {
+        alert("Isi nama produk dan harga terlebih dahulu.");
+        return;
+      }
+
+      dataMitra.produk.push({
+        id: "p_" + Date.now(),
+        nama: nama,
+        harga: harga,
+        jenis: jenis,
+        foto: foto
+      });
+
+      document.getElementById("input-nama").value = "";
+      document.getElementById("input-harga").value = "";
+      document.getElementById("input-foto").value = "";
+
+      simpanKeHP();
+      renderProduk();
+    }
+
+    function toggleEdit(id) {
+      editId = editId === id ? null : id;
+      renderProduk();
+    }
+
+    function simpanEdit(id) {
+      const item = dataMitra.produk.find(function(p) { return p.id === id; });
+      if (!item) return;
+
+      const namaBaru = document.getElementById("edit-nama-" + id).value.trim();
+      const hargaBaru = Number(document.getElementById("edit-harga-" + id).value);
+      const jenisBaru = document.getElementById("edit-jenis-" + id).value;
+
+      if (!namaBaru || !hargaBaru || hargaBaru <= 0) {
+        alert("Nama produk dan harga harus diisi dengan benar.");
+        return;
+      }
+
+      item.nama = namaBaru;
+      item.harga = hargaBaru;
+      item.jenis = jenisBaru;
+      editId = null;
+
+      simpanKeHP();
+      renderProduk();
+    }
+
+    function hapusProduk(id) {
+      if (!confirm("Hapus produk ini?")) return;
+      dataMitra.produk = dataMitra.produk.filter(function(p) { return p.id !== id; });
+      if (editId === id) editId = null;
+      simpanKeHP();
+      renderProduk();
+    }
+
+    function kirimDataKeAdmin() {
+      const namaWarung = document.getElementById("nama-warung").value.trim();
+      const lokasiArea = document.getElementById("lokasi-warung").value;
+
+      if (!namaWarung) {
+        alert("Isi Nama Warung terlebih dahulu.");
+        return;
+      }
+      if (!lokasiArea) {
+        alert("Pilih Lokasi Area Warung terlebih dahulu.");
+        return;
+      }
+      if (!dataMitra.produk.length) {
+        alert("Tambahkan minimal 1 produk sebelum dikirim.");
+        return;
+      }
+
+      const daftarTeks = dataMitra.produk.map(function(p, idx) {
+        return (idx + 1) + ". " + p.nama + " (" + p.jenis + ") - " + formatRp(p.harga);
+      }).join("\n");
+
+      const pesan =
+        "Halo Admin, saya ingin mendaftarkan / update data warung mitra:\n\n" +
+        "*Nama Warung:* " + namaWarung + "\n" +
+        "*Lokasi Area:* " + lokasiArea + "\n\n" +
+        "*Daftar Produk:*\n" + daftarTeks;
+
+      window.open("https://wa.me/" + WA_ADMIN + "?text=" + encodeURIComponent(pesan), "_blank");
+    }
+
+    function renderProduk() {
+      const el = document.getElementById("daftar-produk");
+      document.getElementById("jumlah-produk").textContent = dataMitra.produk.length + " produk";
+
+      if (!dataMitra.produk.length) {
+        el.innerHTML = "<span class='hint'>Belum ada produk ditambahkan.</span>";
+        return;
+      }
+
+      el.innerHTML = "";
+      dataMitra.produk.forEach(function(p) {
+        const card = document.createElement("div");
+        card.className = "produk-card";
+        const sedangEdit = editId === p.id;
+
+        card.innerHTML =
+          "<div class='produk-top'>" +
+            "<div>" +
+              "<div><b>" + p.nama + "</b><span class='badge'>" + p.jenis + "</span></div>" +
+              "<span class='harga'>" + formatRp(p.harga) + "</span>" +
+            "</div>" +
+            "<div class='row' style='margin:0;'>" +
+              "<button type='button' class='btn-blue' onclick=\"toggleEdit('" + p.id + "')\">Edit</button>" +
+              "<button type='button' class='btn-red' onclick=\"hapusProduk('" + p.id + "')\">Hapus</button>" +
+            "</div>" +
+          "</div>" +
+          "<div class='edit-box' style='display:" + (sedangEdit ? "block" : "none") + ";'>" +
+            "<label>Nama Produk</label>" +
+            "<input id='edit-nama-" + p.id + "' type='text' value=\"" + p.nama.replace(/"/g, "&quot;") + "\" />" +
+            "<label>Harga (Rp)</label>" +
+            "<input id='edit-harga-" + p.id + "' type='number' min='0' step='500' value='" + p.harga + "' />" +
+            "<label>Kategori</label>" +
+            "<select id='edit-jenis-" + p.id + "'>" +
+              "<option value='makanan'" + (p.jenis === "makanan" ? " selected" : "") + ">Makanan</option>" +
+              "<option value='minuman'" + (p.jenis === "minuman" ? " selected" : "") + ">Minuman</option>" +
+              "<option value='roti'" + (p.jenis === "roti" ? " selected" : "") + ">Roti</option>" +
+            "</select>" +
+            "<div class='row'>" +
+              "<button type='button' class='btn-primary' onclick=\"simpanEdit('" + p.id + "')\">Simpan</button>" +
+              "<button type='button' class='btn-gray' onclick=\"toggleEdit('" + p.id + "')\">Batal</button>" +
+            "</div>" +
+          "</div>";
+
+        el.appendChild(card);
+      });
+    }
+
+    document.getElementById("nama-warung").value = dataMitra.namaWarung;
+    document.getElementById("lokasi-warung").value = dataMitra.lokasiArea;
+    renderProduk();
+  </script>
+</body>
+</html>
